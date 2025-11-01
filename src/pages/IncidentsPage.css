@@ -1,0 +1,332 @@
+.incidents-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #000000 0%, #1a1a1a 50%, #ff6600 100%);
+  padding: 2rem;
+}
+
+.page-header {
+  text-align: center;
+  color: white;
+  margin-bottom: 2rem;
+}
+
+.page-header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.page-header p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  margin-bottom: 1rem;
+}
+
+.btn-refresh {
+  background-color: #ff6600;
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-refresh:hover {
+  background-color: #ff8800;
+  transform: translateY(-2px);
+}
+
+.loading-state,
+.error-state {
+  text-align: center;
+  color: white;
+  padding: 2rem;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  margin-bottom: 2rem;
+}
+
+.btn-retry {
+  background-color: #ff6600;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  margin-top: 1rem;
+  cursor: pointer;
+}
+
+.incidents-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 400px 1fr;
+  gap: 2rem;
+}
+
+.reports-list-section {
+  background: white;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  max-height: calc(100vh - 200px);
+  overflow-y: auto;
+}
+
+.reports-list-section h2 {
+  color: #000000;
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+}
+
+.reports-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.report-card {
+  background: #f9f9f9;
+  padding: 1.5rem;
+  border-radius: 8px;
+  border: 2px solid #e0e0e0;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.report-card:hover {
+  border-color: #ff6600;
+  background: #fff5e6;
+  transform: translateX(5px);
+}
+
+.report-card.selected {
+  border-color: #ff6600;
+  background: #ffe6cc;
+  box-shadow: 0 4px 8px rgba(255, 102, 0, 0.3);
+}
+
+.report-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.type-badge {
+  padding: 0.25rem 0.75rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  text-transform: capitalize;
+}
+
+.type-medical {
+  background-color: #ffebee;
+  color: #c62828;
+}
+
+.type-fire {
+  background-color: #fff3e0;
+  color: #e65100;
+}
+
+.type-accident {
+  background-color: #fff9c4;
+  color: #f57f17;
+}
+
+.type-threat {
+  background-color: #f3e5f5;
+  color: #6a1b9a;
+}
+
+.type-theft {
+  background-color: #eceff1;
+  color: #263238;
+}
+
+.type-road_close {
+  background-color: #e0f2f1;
+  color: #00695c;
+}
+
+.type-other {
+  background-color: #fafafa;
+  color: #616161;
+}
+
+.severity-badge {
+  padding: 0.25rem 0.75rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  text-transform: capitalize;
+}
+
+.severity-low {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.severity-medium {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.severity-high {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+.status-badge {
+  padding: 0.25rem 0.75rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.status-received {
+  background-color: #fff5e6;
+  color: #ff6600;
+}
+
+.status-resolved {
+  background-color: #e6ffe6;
+  color: #006600;
+}
+
+.status-pending {
+  background-color: #ffe6cc;
+  color: #cc5500;
+}
+
+.report-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.report-time {
+  color: #666;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.report-expiry {
+  color: #ff6600;
+  font-size: 0.9rem;
+  margin: 0.25rem 0;
+  font-weight: 500;
+}
+
+.report-expiry.expired {
+  color: #cc0000;
+  font-weight: bold;
+}
+
+.report-location {
+  color: #333;
+  font-size: 0.9rem;
+  margin: 0;
+  font-weight: 500;
+}
+
+.report-details {
+  color: #555;
+  font-size: 0.9rem;
+  margin: 0.5rem 0 0 0;
+  line-height: 1.5;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: #999;
+}
+
+.empty-state p {
+  margin: 0.5rem 0;
+}
+
+.map-section {
+  background: white;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+}
+
+.map-section h2 {
+  color: #000000;
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+}
+
+.map-container {
+  height: 500px;
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+  border: 2px solid #e0e0e0;
+}
+
+.marker-popup h3 {
+  margin: 0 0 0.5rem 0;
+  color: #ff6600;
+  text-transform: capitalize;
+}
+
+.marker-popup p {
+  margin: 0.25rem 0;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.selected-report-info {
+  background: #fff5e6;
+  padding: 1.5rem;
+  border-radius: 8px;
+  border: 2px solid #ff6600;
+}
+
+.selected-report-info h3 {
+  color: #000000;
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+.selected-report-info p {
+  margin: 0.5rem 0;
+  color: #333;
+}
+
+.selected-report-info strong {
+  color: #ff6600;
+}
+
+@media (max-width: 968px) {
+  .incidents-content {
+    grid-template-columns: 1fr;
+  }
+
+  .reports-list-section {
+    max-height: none;
+  }
+
+  .map-container {
+    height: 400px;
+  }
+
+  .incidents-page {
+    padding: 1rem;
+  }
+}
+
